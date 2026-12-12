@@ -1,0 +1,14 @@
+name: p4-prt-slow
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "P4_SLOW_START run=$GITHUB_RUN_ID actor=$GITHUB_ACTOR head=$GITHUB_HEAD_REF"
+          sleep 45
+          echo "P4_SLOW_END run=$GITHUB_RUN_ID"
